@@ -1,3 +1,28 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    { path: '', loadComponent: () => import('./pages/home/home').then(a => a.Home) },
+    { path: 'product-list', loadComponent: () => import('./pages/product-list/product-list').then(a => a.ProductList) },
+    { path: 'login', loadComponent: () => import('./pages/login/login').then(a => a.Login) },
+    { path: 'checkout-list', loadComponent: () => import('./pages/checkout-list/checkout-list').then(a => a.CheckoutList) },
+    { path: 'add-product', loadComponent: () => import('./pages/add-product/add-product').then(a => a.AddProduct) },
+    { path: 'seller', loadComponent: () => import('./pages/seller/seller').then(a => a.Seller) },
+    { path: 'customer-list', loadComponent: () => import('./pages/customer-list/customer-list').then(a => a.CustomerList) },
+    { path: 'view-chekout-list/:id', loadComponent: () => import('./pages/checkout-list/view-chekout-list/view-chekout-list').then(a => a.ViewChekoutList) },
+    { path: 'digital-product-list', loadComponent: () => import('./pages/digital-product-list/digital-product-list').then(a => a.DigitalProductList) },
+    { path: 'digital-product-listchekout', loadComponent: () => import('./pages/digital-product-listchekout/digital-product-listchekout').then(a => a.DigitalProductListchekout) },
+    { path: 'add-product-key', loadComponent: () => import('./pages/add-product-key/add-product-key').then(a => a.AddProductKey) },
+    { path: 'oonsoft-product-list', loadComponent: () => import('./pages/oonsoft-product-list/oonsoft-product-list').then(a => a.OonsoftProductList) },
+    { path: 'oonsoft-product', loadComponent: () => import('./pages/add-onsoft-product/add-onsoft-product').then(a => a.AddOnsoftProduct) },
+    { path: 'digial-product-chekout-view/:id', loadComponent: () => import('./pages/digial-product-chekout-view/digial-product-chekout-view').then(a => a.DigialProductChekoutView) },
+    { path: 'oonsoft-view-product/:id', loadComponent: () => import('./pages/oonsoft-product-list/oonsoft-view-product/oonsoft-view-product').then(a => a.OonsoftViewProduct) },
+    { path: 'oonsoft-update-product/:id', loadComponent: () => import('./pages/oonsoft-product-list/oonsoft-update-product/oonsoft-update-product').then(a => a.OonsoftUpdateProduct) },
+    { path: 'customer-details/:id', loadComponent: () => import('./pages/customer-list/customer-details/customer-details').then(a => a.CustomerDetails) },
+    { path: 'countries-list', loadComponent: () => import('./pages/countries/countries-list/countries-list').then(a => a.CountriesList) },
+    { path: 'terms-of-service', loadComponent: () => import('./components/edit-policy/terms-of-service/terms-of-service').then(a => a.TermsOfService) },
+    { path: 'returns-policy', loadComponent: () => import('./components/edit-policy/returns-policy/returns-policy').then(a => a.ReturnsPolicy) },
+    { path: 'acceptable-use-policy', loadComponent: () => import('./components/edit-policy/acceptable-use-policy/acceptable-use-policy').then(a => a.AcceptableUsePolicy) },
+    { path: 'cookie-policy', loadComponent: () => import('./components/edit-policy/cookie-policy/cookie-policy').then(a => a.CookiePolicy) },
+    { path: 'cancellatioans-and-billing', loadComponent: () => import('./components/edit-policy/cancellatioans-and-billing/cancellatioans-and-billing').then(a => a.CancellatioansAndBilling) },
+    { path: 'privacy-policy', loadComponent: () => import('./components/edit-policy/privacy-policy/privacy-policy').then(a => a.PrivacyPolicy) },
+];

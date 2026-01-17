@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SideMenubar } from "./components/side-menubar/side-menubar";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [
+    RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
