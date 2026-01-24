@@ -25,19 +25,12 @@ export class DigitalProductListchekout {
   listOfcheckoutlist: any[] = [];
   searchText: string = '';
   sellerId: any;
-  searchTerm: any;
   showModal = false;
   viewMoal = false;
   selectedCheckoutId: number = 0;
   selectedAddressId: string = '';
-
-  isLoading = false;
-
   page: number = 1;
-  count: number = 0;
-  requestLimit: number = 8;
   tableSize: number = 5;
-  tableSizes: any = [3, 6, 9, 12];
   baseUrl = environment.image;
   listOfinvoice: any;
 
@@ -45,8 +38,6 @@ export class DigitalProductListchekout {
     this.sellerId = sessionStorage.getItem('seller_id');
 
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      // Don't redirect - allow page to load but show empty state
       return;
     }
     this.signalRService.startConnection()
@@ -83,25 +74,14 @@ export class DigitalProductListchekout {
     this.isSidebarOpen = !this.isSidebarOpen;
   }
   _getListOfCheckout() {
-    this.isLoading = true;
-
     this.sellerId = sessionStorage.getItem('seller_id');
 
     this.service.digitalcheckoutlist(this.sellerId).subscribe({
       next: (res) => {
         this.listOfcheckout = res.data;
-
         this.listOfcheckoutlist = this.listOfcheckout;
-
-        setTimeout(() => {
-
-          this.cdr.detectChanges(); // 🔧 Force view update
-
-        }, 1000)
-        this.isLoading = false;
-
+        this.cdr.detectChanges();
       }
-
     });
   }
   search(searchTerm: string) {
@@ -124,7 +104,10 @@ export class DigitalProductListchekout {
   onModalClosed() {
     this.showModal = false;
     this._getListOfCheckout();
+  }
 
+  onTableDataChange(event: number): void {
+    this.page = event;
   }
   openModal(id: number) {
     this.selectedCheckoutId = id;
@@ -150,14 +133,9 @@ export class DigitalProductListchekout {
         if (relativePath) {
           const pdfUrl = `${this.baseUrl}${relativePath}`;
           window.open(pdfUrl, '_blank'); // Opens the full URL in a new tab
-        } else {
-          console.error('PDF URL not found in response.');
         }
 
       }
     })
-  }
-  onTableDataChange(event: number): void {
-    this.page = event;
   }
 }

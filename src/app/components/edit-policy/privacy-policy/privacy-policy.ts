@@ -22,11 +22,11 @@ export class PrivacyPolicy implements OnInit {
   isEditMode = false;
 
   policyForm!: FormGroup;
-  traccp_id: number | null = null;
+  traccp_id: any = null;
 
   private backendService = inject(BackendapiService);
 
-  constructor(private fb: FormBuilder, private backendapi: BackendapiService) { }
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.policyForm = this.fb.group({
@@ -53,10 +53,9 @@ export class PrivacyPolicy implements OnInit {
   loadPrivacyPolicy() {
     this.isLoading = true;
 
-    this.backendapi.gettraccp('privacy-policy').subscribe({
+    this.backendService.gettraccp('privacy-policy').subscribe({
       next: (res) => {
         this.isLoading = false;
-        console.log('📦 Privacy Policy API Response:', res);
 
         let description = '';
 
@@ -73,16 +72,13 @@ export class PrivacyPolicy implements OnInit {
 
         if (description) {
           this.policyForm.patchValue({ description });
-        } else {
-          console.warn('⚠️ No traccp_description found in Privacy Policy API response');
         }
 
         this.policyForm.disable();
         this.isEditMode = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
-        console.error('🚨 Error fetching Privacy Policy:', err);
         Swal.fire('Error', 'Unable to load Privacy Policy', 'error');
       }
     });
@@ -102,7 +98,7 @@ export class PrivacyPolicy implements OnInit {
     };
 
     if (this.traccp_id) {
-      this.backendapi.updatetraccp(this.traccp_id, payload).subscribe({
+      this.backendService.updatetraccp(this.traccp_id, payload).subscribe({
         next: (res) => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -115,14 +111,13 @@ export class PrivacyPolicy implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Update Error:', err);
           Swal.fire('Error', 'Something went wrong while updating Privacy Policy.', 'error');
         }
       });
     } else {
-      this.backendapi.posttraccp(payload).subscribe({
+      this.backendService.posttraccp(payload).subscribe({
         next: (res) => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -135,9 +130,8 @@ export class PrivacyPolicy implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Create Error:', err);
           Swal.fire('Error', 'Something went wrong while saving Privacy Policy.', 'error');
         }
       });

@@ -22,11 +22,11 @@ export class CancellatioansAndBilling implements OnInit {
   isEditMode = false;
 
   billingForm!: FormGroup;
-  traccp_id: number | null = null;
+  traccp_id: any = null;
 
   private backendService = inject(BackendapiService);
 
-  constructor(private fb: FormBuilder, private backendapi: BackendapiService) { }
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.billingForm = this.fb.group({
@@ -53,10 +53,9 @@ export class CancellatioansAndBilling implements OnInit {
   loadBillingPolicy() {
     this.isLoading = true;
 
-    this.backendapi.gettraccp('cancellations-and-billing').subscribe({
+    this.backendService.gettraccp('cancellations-and-billing').subscribe({
       next: (res) => {
         this.isLoading = false;
-        console.log('📦 API Response:', res);
 
         let description = '';
 
@@ -73,16 +72,13 @@ export class CancellatioansAndBilling implements OnInit {
 
         if (description) {
           this.billingForm.patchValue({ description });
-        } else {
-          console.warn('⚠️ No traccp_description found in API response');
         }
 
         this.billingForm.disable();
         this.isEditMode = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
-        console.error('🚨 Error fetching data:', err);
         Swal.fire('Error', 'Unable to load Cancellations & Billing policy', 'error');
       }
     });
@@ -102,7 +98,7 @@ export class CancellatioansAndBilling implements OnInit {
     };
 
     if (this.traccp_id) {
-      this.backendapi.updatetraccp(this.traccp_id, payload).subscribe({
+      this.backendService.updatetraccp(this.traccp_id, payload).subscribe({
         next: () => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -114,14 +110,13 @@ export class CancellatioansAndBilling implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Update Error:', err);
           Swal.fire('Error', 'Something went wrong while updating.', 'error');
         }
       });
     } else {
-      this.backendapi.posttraccp(payload).subscribe({
+      this.backendService.posttraccp(payload).subscribe({
         next: () => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -133,9 +128,8 @@ export class CancellatioansAndBilling implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Create Error:', err);
           Swal.fire('Error', 'Something went wrong while saving.', 'error');
         }
       });

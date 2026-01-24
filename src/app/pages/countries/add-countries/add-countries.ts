@@ -49,7 +49,7 @@ export class AddCountries {
       next: (res: any) => {
         this.isSubmitting = false;
         this.cdr.detectChanges();
-        if (res.status === -1) {
+        if(res.status===-1){
           Swal.fire({
             title: 'Not found!',
             text: 'Country information not found.',
@@ -65,7 +65,7 @@ export class AddCountries {
             confirmButtonText: 'OK'
           })
         }
-        if (res.status === -3) {
+        if(res.status===-3){
           Swal.fire({
             title: 'missing country data!',
             text: 'Invalid or missing country data',

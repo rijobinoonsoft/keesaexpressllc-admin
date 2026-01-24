@@ -2,12 +2,10 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Header } from '../../components/header/header';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { AddProduct } from '../add-product/add-product';
-import { PhysicalProductCheckoutView } from "./physical-product-checkout-view/physical-product-checkout-view";
 import { UpdatePhysicalProduct } from "./update-physical-product/update-physical-product";
 import Swal from 'sweetalert2';
 import { BackendapiService } from '../../services/backendapi.service/backendapi.service';
@@ -18,7 +16,7 @@ import { SideMenubar } from "../../components/side-menubar/side-menubar";
 
 @Component({
   selector: 'app-product-list',
-  imports: [CommonModule, FormsModule, Header, HttpClientModule, AddProduct, UpdatePhysicalProduct, NgxPaginationModule, SideMenubar],
+  imports: [CommonModule, FormsModule, Header, AddProduct, UpdatePhysicalProduct, NgxPaginationModule, SideMenubar],
   providers: [BackendapiService],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css'
@@ -33,23 +31,14 @@ export class ProductList implements OnInit, OnDestroy {
   }
   listOfProducts: any;
   listOfActiveproducts: any[] = [];
-  isFetchingList = false;
 
   page: number = 1;
-  count: number = 0;
-  showModal = false;
-
-  requestLimit: number = 8;
   tableSize: number = 5;
-  tableSizes: any = [3, 6, 9, 12];
-  searchText: any;
-  selectedDate: string = '';
-  selectedStatus: string = '';
+  searchText: string = '';
+  showModal = false;
   sellerId: any;
-  searchTerm: any;
   selectedProductId: string = '';
   showModalproduct = false;
-  isLoading: boolean = false;
   baseUrl = environment.image;
 
   constructor(private router: Router, private cdr: ChangeDetectorRef, private signalRService: SignalRService, private ngZone: NgZone) {
@@ -81,22 +70,15 @@ export class ProductList implements OnInit, OnDestroy {
   }
 
   async ngOnInit(): Promise<void> {
-    console.log('ProductList ngOnInit called');
     this.sellerId = sessionStorage.getItem('seller_id');
-    console.log('Seller ID:', this.sellerId);
     
-    // Initialize with empty array so component can render
     this.listOfActiveproducts = [];
     this.listOfProducts = [];
     
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      this.isLoading = false;
-      // Don't redirect - allow page to load but show empty state
       return;
     }
 
-    console.log('Loading products...');
     this._getListOfProducts();
     this.signalRService.startConnection()
       .then(() => {
@@ -104,8 +86,8 @@ export class ProductList implements OnInit, OnDestroy {
           await this._refreshSingleProduct(productId);
         });
       })
-      .catch(err => {
-        console.error('SignalR connection error:', err);
+      .catch(() => {
+        // Silent fail for SignalR connection
       });
   }
   _refreshSingleProduct(productId: string) {
@@ -137,22 +119,15 @@ export class ProductList implements OnInit, OnDestroy {
 
 
   _getListOfProducts() {
-    this.isLoading = true;
     this.sellerId = sessionStorage.getItem('seller_id');
 
     this.backendService.Productlist(this.sellerId).subscribe({
       next: (res) => {
         this.listOfProducts = res.data;
         this.listOfActiveproducts = res.data;
-        this.cdr.detectChanges(); // 🔧 Force view update
-        setTimeout(() => {
-          this.isLoading = false;
-          this.cdr.detectChanges(); // ✅ force Angular to re-check view
-        }, 1000);
+        this.cdr.detectChanges();
       },
-      error: (err) => {
-        console.error('Error loading products:', err);
-        this.isLoading = false; // ✅ Always set loading to false on error
+      error: () => {
         this.cdr.detectChanges();
       }
     });
@@ -204,11 +179,8 @@ export class ProductList implements OnInit, OnDestroy {
     this.showModalproduct = false;
     this._getListOfProducts();
   }
+
   onTableDataChange(event: number): void {
     this.page = event;
-  }
-  onTableSizeChange(event: any): void {
-    this.tableSize = +event.target.value;
-    this.page = 1;
   }
 }

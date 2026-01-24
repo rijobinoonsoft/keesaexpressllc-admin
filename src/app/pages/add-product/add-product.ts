@@ -21,6 +21,7 @@ export class AddProduct {
   selectedImages: File[] = [];
   selectedImagesPreview: string[] = [];
   isSaving: boolean = false;
+  categories: any[] = [];
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['isDigitalDefault']) {
@@ -29,14 +30,34 @@ export class AddProduct {
     }
   }
 
+
+  ngOnInit(): void {
+    this.loadCategories();
+  }
+
   close() {
     this.closeModal.emit();
   }
+
+  loadCategories() {
+    this.service.getCategory().subscribe({
+      next: (res: any) => {
+        if (res.status === 1) {
+          this.categories = res.data;
+        }
+      },
+      error: (err) => {
+        console.error('Category load failed', err);
+      }
+    });
+  }
+
 
   productForm = this.fromBuilder.group({
     title: ['', Validators.required],
     description: ['', Validators.required],
     brand: ['', Validators.required],
+    category_id: ['', Validators.required],
     // thumbnail_url: [''],
     created_at: [new Date().toISOString()],
     price: [0, [Validators.required, Validators.min(1)]],
@@ -49,14 +70,11 @@ export class AddProduct {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       this.selectedImages = Array.from(input.files);
-
-      // Create image preview URLs
       this.selectedImagesPreview = this.selectedImages.map(file => URL.createObjectURL(file));
 
     }
   }
 
-  // product-add.component.ts
 
   onSubmit() {
     this.errorMsg = '';
@@ -71,6 +89,7 @@ export class AddProduct {
       title: this.productForm.value.title,
       description: this.productForm.value.description,
       brand: this.productForm.value.brand,
+      category_id: this.productForm.value.category_id,
       thumbnail_url: '',
       created_at: this.productForm.value.created_at,
       price: this.productForm.value.price,
@@ -108,7 +127,6 @@ export class AddProduct {
                   this.close();
                 });
               }
-              // alert(' Product added and image uploaded successfully!');
               this.isSaving = false;
               this.closeModal.emit();
             },
@@ -128,7 +146,6 @@ export class AddProduct {
   }
 
   onStatusToggle(isChecked: boolean) {
-    // Set 'T' when toggled on, 'F' when off
     this.productForm.patchValue({
       status: isChecked ? 'T' : 'F'
     });

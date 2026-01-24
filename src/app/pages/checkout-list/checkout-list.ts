@@ -23,26 +23,19 @@ export class CheckoutList {
   listOfcheckout: any[] = [];
   listOfcheckoutlist: any[] = [];
   listOfinvoice: any;
-  searchText: string = '';
   sellerId: any;
-  searchTerm: any;
+  searchText: string = '';
   Modal = false;
-  isLoading = false;
   selectedProductId: string = '';
   selectedAddressId: string = '';
   page: number = 1;
-  requestLimit: number = 8;
   tableSize: number = 5;
-  tableSizes: any = [3, 6, 9, 12];
-  count: number = 0;
   baseUrl = environment.image;
 
   ngOnInit(): void {
     this.sellerId = sessionStorage.getItem('seller_id');
 
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      // Don't redirect - allow page to load but show empty state
       return;
     }
     this.signalRService.startConnection()
@@ -87,19 +80,14 @@ export class CheckoutList {
     this.isSidebarOpen = !this.isSidebarOpen;
   }
   _getListOfCheckout() {
-    this.isLoading = true
     this.sellerId = sessionStorage.getItem('seller_id');
 
     this.service.checkoutlist(this.sellerId).subscribe({
       next: (res) => {
         this.listOfcheckout = res.data;
         this.listOfcheckoutlist = res.data;
-        setTimeout(() => {
-          this.isLoading = false
-          this.cdr.detectChanges(); // 🔧 Force view update
-        }, 1000);
+        this.cdr.detectChanges();
       }
-
     });
   }
   search(searchTerm: string) {
@@ -116,29 +104,26 @@ export class CheckoutList {
     }
   }
   onView(checkoutlist_id: any, address_id: any) {
-    this.isLoading = true;
     this.selectedProductId = checkoutlist_id;
     this.selectedAddressId = address_id;
-    // this.router.navigate(['view_chekout_list',checkoutlist_id]);
-    // You can replace this with a modal, navigation, etc.
     this.Modal = true;
-
-  }
-  onChildReady() {
-    this.isLoading = false; // Hide spinner when child signals it's ready
   }
 
   closeModal() {
     this.Modal = false;
+  }
 
+  onChildReady() {
+    // Child component ready callback
+  }
+
+  onTableDataChange(event: number): void {
+    this.page = event;
   }
   onStatusChange(user: any): void {
-    this.isLoading = true;
-
     const selectedStatus = user.im_Checkoutlists[0].status;
     const checkoutId = user.checkout_id;
 
-    // Apply the selected status to all items in im_Checkoutlists
     const updatedList = user.im_Checkoutlists.map((item: any) => {
       return {
         checkoutlist_id: item.checkoutlist_id,
@@ -150,15 +135,11 @@ export class CheckoutList {
       im_Checkoutlists: updatedList
     };
 
-
     this.service.Update_status(checkoutId, payload).subscribe({
       next: (res) => {
         alert('Status updated successfully');
-
-        this.isLoading = false;
-
       },
-      error: (err) => {
+      error: () => {
       }
     });
 
@@ -177,21 +158,15 @@ export class CheckoutList {
   onViewInvoice(checkout_id: any) {
     this.service.invoiceDetails(checkout_id).subscribe({
       next: (res) => {
-        debugger
         this.listOfinvoice = res.data;
         const relativePath = res.data?.invoice_url;
         const pdfUrl = res.data?.invoice_url; // Adjust this based on your actual response
         if (relativePath) {
           const pdfUrl = `${this.baseUrl}${relativePath}`;
           window.open(pdfUrl, '_blank'); // Opens the full URL in a new tab
-        } else {
-          console.error('PDF URL not found in response.');
         }
 
       }
     })
-  }
-  onTableDataChange(event: number): void {
-    this.page = event;
   }
 }

@@ -1,0 +1,72 @@
+<div class="flex h-screen bg-gray-100">
+    <aside [class.w-64]="isSidebarOpen" [class.w-16]="!isSidebarOpen"
+        class="min-h-screen overflow-hidden transition-all duration-300 bg-white shadow-md">
+        <app-side-menubar [isSidebarOpen]="isSidebarOpen"></app-side-menubar>
+    </aside>
+    <div class="flex flex-col flex-1">
+        <app-header (toggleSidebarEvent)="toggleSidebar()"></app-header>
+        <div class="w-full min-h-screen p-6 bg-white">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Category List</h2>
+                <button class="px-4 py-2 text-white transition bg-green-600 rounded hover:bg-green-700"
+                    (click)="showCategoryModal = true">
+                    + Add Product Category
+                </button>
+            </div>
+            <app-add-category *ngIf="showCategoryModal" (closeModal)="onModalClosed()">
+            </app-add-category>
+            <div class="overflow-x-auto bg-white rounded-lg shadow">
+                <table class="min-w-full text-sm text-left">
+                    <thead class="text-xs text-gray-600 uppercase bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3">
+                                <input type="checkbox" />
+                            </th>
+                            <th class="px-4 py-3">CATEGORY ID</th>
+                            <th class="px-4 py-3">CATEGORY NAME</th>
+                            <th class="px-4 py-3">PRIORITY</th>
+                            <th class="px-4 py-3">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700 divide-y divide-gray-200">
+                        <tr *ngIf="categories.length === 0">
+                            <td colspan="5" class="p-4 text-center text-gray-500">
+                                No categories found.
+                            </td>
+                        </tr>
+                        <tr *ngFor="let cat of categories" class="hover:bg-gray-50">
+                            <td class="px-4 py-3 text-center">
+                                <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600" />
+                            </td>
+                            <td class="px-4 py-3 font-medium text-blue-700">
+                                {{ cat.category_id }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ cat.category_name }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {{ cat.priority_no }}
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <button (click)="openModal(cat.category_id)"
+                                    class="inline-flex items-center gap-1 px-3 py-1 font-semibold text-blue-600 transition duration-300 border border-blue-600 rounded-md hover:text-white hover:bg-blue-600">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <app-update-product-category *ngIf="ismodel" [productId]="selectedCategoryId"
+                        (close)="closeUpdateModal()">
+                    </app-update-product-category>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

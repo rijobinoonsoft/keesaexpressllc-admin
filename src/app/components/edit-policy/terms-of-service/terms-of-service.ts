@@ -22,11 +22,11 @@ export class TermsOfService implements OnInit {
   isEditMode = false;
 
   termsForm!: FormGroup;
-  traccp_id: number | null = null;
+  traccp_id: any = null;
 
   private backendService = inject(BackendapiService);
 
-  constructor(private fb: FormBuilder, private backendapi: BackendapiService) { }
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.termsForm = this.fb.group({
@@ -53,11 +53,9 @@ export class TermsOfService implements OnInit {
   loadTermsOfService() {
     this.isLoading = true;
 
-    this.backendapi.gettraccp('terms-of-service').subscribe({
+    this.backendService.gettraccp('terms-of-service').subscribe({
       next: (res) => {
         this.isLoading = false;
-
-        console.log('📦 API Response:', res);
 
         let description = '';
 
@@ -74,16 +72,13 @@ export class TermsOfService implements OnInit {
 
         if (description) {
           this.termsForm.patchValue({ description });
-        } else {
-          console.warn('⚠️ No traccp_description found in API response');
         }
 
         this.termsForm.disable();
         this.isEditMode = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
-        console.error('🚨 Error fetching terms of service:', err);
         Swal.fire('Error', 'Unable to load Terms of Service', 'error');
       }
     });
@@ -103,7 +98,7 @@ export class TermsOfService implements OnInit {
     };
 
     if (this.traccp_id) {
-      this.backendapi.updatetraccp(this.traccp_id, payload).subscribe({
+      this.backendService.updatetraccp(this.traccp_id, payload).subscribe({
         next: (res) => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -116,14 +111,13 @@ export class TermsOfService implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Update Error:', err);
           Swal.fire('Error', 'Something went wrong while updating Terms of Service.', 'error');
         }
       });
     } else {
-      this.backendapi.posttraccp(payload).subscribe({
+      this.backendService.posttraccp(payload).subscribe({
         next: (res) => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -136,9 +130,8 @@ export class TermsOfService implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Create Error:', err);
           Swal.fire('Error', 'Something went wrong while saving Terms of Service.', 'error');
         }
       });

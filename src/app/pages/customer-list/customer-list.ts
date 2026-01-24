@@ -24,20 +24,15 @@ export class CustomerList {
   listOfcustomerlist: any[] = [];
   searchText: string = '';
   sellerId: any;
-  searchTerm: any;
   selecteduserId: any;
   customerDetails = false;
   page: number = 1;
-  count: number = 0; requestLimit: number = 8;
   tableSize: number = 7;
-  tableSizes: any = [3, 6, 9, 12];
-  isLoading = false
+  
   ngOnInit(): void {
     this.sellerId = sessionStorage.getItem('seller_id');
 
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      // Don't redirect - allow page to load but show empty state
       return;
     }
     this.signalRService.startConnection()
@@ -73,22 +68,14 @@ export class CustomerList {
     this.cdr.detectChanges();
   }
   _getListOfCheckout() {
-    this.isLoading = true;
     this.sellerId = sessionStorage.getItem('seller_id');
 
     this.service.customerlist().subscribe({
       next: (res) => {
         this.listOfcustomer = res.data;
-
         this.listOfcustomerlist = res.data;
-        setTimeout(() => {
-          this.cdr.detectChanges(); // 🔧 Force view update
-
-        }, 1000);
-        this.isLoading = false;
-
+        this.cdr.detectChanges();
       }
-
     });
   }
   search(searchTerm: string) {
@@ -111,7 +98,10 @@ export class CustomerList {
   closeModal() {
     this.customerDetails = false;
     this._getListOfCheckout();
+  }
 
+  onTableDataChange(event: number): void {
+    this.page = event;
   }
   toggleStatus(user: any) {
     const newStatus = user.status === 'T' ? 'F' : 'T';
@@ -170,8 +160,5 @@ export class CustomerList {
         }
       })
     }
-  }
-  onTableDataChange(event: number): void {
-    this.page = event;
   }
 }

@@ -22,11 +22,11 @@ export class ReturnsPolicy implements OnInit {
   isEditMode = false;
 
   policyForm!: FormGroup;
-  traccp_id: number | null = null;
+  traccp_id: any = null;
 
   private backendService = inject(BackendapiService);
 
-  constructor(private fb: FormBuilder, private backendapi: BackendapiService) { }
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.policyForm = this.fb.group({
@@ -52,11 +52,9 @@ export class ReturnsPolicy implements OnInit {
   loadReturnsPolicy() {
     this.isLoading = true;
 
-    this.backendapi.gettraccp('returns-policy').subscribe({
+    this.backendService.gettraccp('returns-policy').subscribe({
       next: (res) => {
         this.isLoading = false;
-
-        console.log('📦 Returns Policy API Response:', res);
 
         let description = '';
 
@@ -73,16 +71,13 @@ export class ReturnsPolicy implements OnInit {
 
         if (description) {
           this.policyForm.patchValue({ description });
-        } else {
-          console.warn('⚠️ No traccp_description found for Returns Policy');
         }
 
         this.policyForm.disable();
         this.isEditMode = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
-        console.error('🚨 Error fetching Returns Policy:', err);
         Swal.fire('Error', 'Unable to load Returns Policy', 'error');
       }
     });
@@ -93,7 +88,6 @@ export class ReturnsPolicy implements OnInit {
       Swal.fire('Validation Error', 'Please enter the Returns Policy description.', 'warning');
       return;
     }
-    debugger
     this.isLoading = true;
 
     const payload = {
@@ -102,7 +96,7 @@ export class ReturnsPolicy implements OnInit {
     };
 
     if (this.traccp_id) {
-      this.backendapi.updatetraccp(this.traccp_id, payload).subscribe({
+      this.backendService.updatetraccp(this.traccp_id, payload).subscribe({
         next: (res) => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -115,16 +109,14 @@ export class ReturnsPolicy implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Update Error:', err);
           Swal.fire('Error', 'Something went wrong while updating Returns Policy.', 'error');
         }
       });
     } else {
-      this.backendapi.posttraccp(payload).subscribe({
+      this.backendService.posttraccp(payload).subscribe({
         next: (res: any) => {
-          debugger
           this.isLoading = false;
           this.isEditMode = false;
           this.policyForm.disable();
@@ -146,9 +138,8 @@ export class ReturnsPolicy implements OnInit {
           }
 
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Create Error:', err);
           Swal.fire('Error', 'Something went wrong while saving Returns Policy.', 'error');
         }
       });

@@ -33,7 +33,6 @@ export class AddOnsoftProduct {
 
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
-      console.warn('Form invalid at submit');
       return;
     }
 

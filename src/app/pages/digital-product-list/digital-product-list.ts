@@ -28,22 +28,13 @@ export class DigitalProductList {
   }
   listOfProducts: any;
   listOfActiveproducts: any;
-  isFetchingList = false;
 
   page: number = 1;
-  count: number = 0;
   showModal = false;
-
-  requestLimit: number = 8;
   tableSize: number = 5;
-  tableSizes: any = [3, 6, 9, 12];
-  searchText: any;
-  selectedDate: string = '';
-  selectedStatus: string = '';
+  searchText: string = '';
   sellerId: any;
-  searchTerm: any;
   ismodel = false;
-  isLoading = false;
   selectedProductId: any
   baseUrl = environment.image;
 
@@ -65,8 +56,6 @@ export class DigitalProductList {
 
     this.sellerId = sessionStorage.getItem('seller_id');
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      // Don't redirect - allow page to load but show empty state
       return;
     }
     this.signalRService.startConnection()
@@ -82,19 +71,13 @@ export class DigitalProductList {
 
 
   _getListOfProducts() {
-    this.isLoading = true
     this.sellerId = sessionStorage.getItem('seller_id');
 
     this.backendService.digitalProductlist(this.sellerId).subscribe({
       next: (res) => {
-
         this.listOfProducts = res.data;
         this.listOfActiveproducts = res.data;
-        setTimeout(() => {
-          this.cdr.detectChanges(); // 🔧 Force view update
-        }, 1000)
-        this.isLoading = false
-
+        this.cdr.detectChanges();
       }
     });
   }
@@ -142,11 +125,9 @@ export class DigitalProductList {
   }
   onClose() {
     this.ismodel = false;
-
     this._getListOfProducts();
-    // this.cdr.detectChanges(); // 🔧 Force view update
-
   }
+
   onTableDataChange(event: number): void {
     this.page = event;
   }

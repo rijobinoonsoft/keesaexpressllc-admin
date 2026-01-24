@@ -22,11 +22,11 @@ export class CookiePolicy implements OnInit {
   isEditMode = false;
 
   cookieForm!: FormGroup;
-  traccp_id: number | null = null;
+  traccp_id: any = null;
 
   private backendService = inject(BackendapiService);
 
-  constructor(private fb: FormBuilder, private backendapi: BackendapiService) { }
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.cookieForm = this.fb.group({
@@ -52,10 +52,9 @@ export class CookiePolicy implements OnInit {
   loadCookiePolicy() {
     this.isLoading = true;
 
-    this.backendapi.gettraccp('cookie-policy').subscribe({
+    this.backendService.gettraccp('cookie-policy').subscribe({
       next: (res) => {
         this.isLoading = false;
-        console.log('📦 API Response:', res);
 
         let description = '';
 
@@ -72,16 +71,13 @@ export class CookiePolicy implements OnInit {
 
         if (description) {
           this.cookieForm.patchValue({ description });
-        } else {
-          console.warn('⚠️ No traccp_description found in API response');
         }
 
         this.cookieForm.disable();
         this.isEditMode = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
-        console.error('🚨 Error fetching cookie policy:', err);
         Swal.fire('Error', 'Unable to load Cookie Policy', 'error');
       }
     });
@@ -101,7 +97,7 @@ export class CookiePolicy implements OnInit {
     };
 
     if (this.traccp_id) {
-      this.backendapi.updatetraccp(this.traccp_id, payload).subscribe({
+      this.backendService.updatetraccp(this.traccp_id, payload).subscribe({
         next: () => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -114,14 +110,13 @@ export class CookiePolicy implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Update Error:', err);
           Swal.fire('Error', 'Something went wrong while updating Cookie Policy.', 'error');
         }
       });
     } else {
-      this.backendapi.posttraccp(payload).subscribe({
+      this.backendService.posttraccp(payload).subscribe({
         next: () => {
           this.isLoading = false;
           this.isEditMode = false;
@@ -134,9 +129,8 @@ export class CookiePolicy implements OnInit {
             confirmButtonColor: '#3085d6'
           });
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Create Error:', err);
           Swal.fire('Error', 'Something went wrong while saving Cookie Policy.', 'error');
         }
       });

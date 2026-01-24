@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
+import { AddCategory } from './pages/add-category/add-category';
 
 export const routes: Routes = [
-    { path: '', loadComponent: () => import('./pages/home/home').then(a => a.Home) },
+    { path: '', loadComponent: () => import('../app/pages/login/login').then(a => a.Login) },
+    { path: 'home', loadComponent: () => import('./pages/home/home').then(a => a.Home) },
     { path: 'product-list', loadComponent: () => import('./pages/product-list/product-list').then(a => a.ProductList) },
     { path: 'login', loadComponent: () => import('./pages/login/login').then(a => a.Login) },
     { path: 'checkout-list', loadComponent: () => import('./pages/checkout-list/checkout-list').then(a => a.CheckoutList) },
@@ -25,4 +27,5 @@ export const routes: Routes = [
     { path: 'cookie-policy', loadComponent: () => import('./components/edit-policy/cookie-policy/cookie-policy').then(a => a.CookiePolicy) },
     { path: 'cancellatioans-and-billing', loadComponent: () => import('./components/edit-policy/cancellatioans-and-billing/cancellatioans-and-billing').then(a => a.CancellatioansAndBilling) },
     { path: 'privacy-policy', loadComponent: () => import('./components/edit-policy/privacy-policy/privacy-policy').then(a => a.PrivacyPolicy) },
+    { path: 'add-product-category', loadComponent: () => import('./pages/add-product-category/add-product-category').then(a => a.AddProductCategory) },
 ];

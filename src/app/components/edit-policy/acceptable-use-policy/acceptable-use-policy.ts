@@ -22,11 +22,11 @@ export class AcceptableUsePolicy implements OnInit {
   isEditMode = false;
 
   policyForm!: FormGroup;
-  traccp_id: number | null = null;
+  traccp_id: any = null;
 
   private backendService = inject(BackendapiService);
 
-  constructor(private fb: FormBuilder, private backendapi: BackendapiService) { }
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.policyForm = this.fb.group({
@@ -49,11 +49,10 @@ export class AcceptableUsePolicy implements OnInit {
   loadAcceptableUsePolicy() {
     this.isLoading = true;
 
-    this.backendapi.gettraccp('acceptable-use-policy').subscribe({
+    this.backendService.gettraccp('acceptable-use-policy').subscribe({
       next: (res) => {
         this.isLoading = false;
 
-        console.log('📦 AUP API Response:', res);
         let description = '';
 
         if (res && res.data) {
@@ -68,14 +67,12 @@ export class AcceptableUsePolicy implements OnInit {
         }
 
         if (description) this.policyForm.patchValue({ description });
-        else console.warn('⚠️ No traccp_description found in API response');
 
         this.policyForm.disable();
         this.isEditMode = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
-        console.error('🚨 Error fetching Acceptable Use Policy:', err);
         Swal.fire('Error', 'Unable to load Acceptable Use Policy', 'error');
       }
     });
@@ -95,30 +92,28 @@ export class AcceptableUsePolicy implements OnInit {
     };
 
     if (this.traccp_id) {
-      this.backendapi.updatetraccp(this.traccp_id, payload).subscribe({
+      this.backendService.updatetraccp(this.traccp_id, payload).subscribe({
         next: () => {
           this.isLoading = false;
           this.isEditMode = false;
           this.policyForm.disable();
           Swal.fire('Updated!', 'Acceptable Use Policy updated successfully!', 'success');
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Update Error:', err);
           Swal.fire('Error', 'Something went wrong while updating.', 'error');
         }
       });
     } else {
-      this.backendapi.posttraccp(payload).subscribe({
+      this.backendService.posttraccp(payload).subscribe({
         next: () => {
           this.isLoading = false;
           this.isEditMode = false;
           this.policyForm.disable();
           Swal.fire('Created!', 'Acceptable Use Policy saved successfully!', 'success');
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
-          console.error('🚨 Create Error:', err);
           Swal.fire('Error', 'Something went wrong while saving.', 'error');
         }
       });

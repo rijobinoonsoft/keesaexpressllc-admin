@@ -27,18 +27,12 @@ export class OonsoftProductList {
   listOfActiveproducts: any;
   searchText: string = '';
   sellerId: any;
-  searchTerm: any;
-  oonsoft_product_id: any
   showModal = false;
   showModalproduct = false;
   updatemodel = false;
   selectedProductId: string = '';
   page: number = 1;
-  count: number = 0;
-  requestLimit: number = 8;
   tableSize: number = 6;
-  tableSizes: any = [3, 6, 9, 12];
-  isLoading = false;
   baseUrl = environment.image;
 
   toggleSidebar() {
@@ -48,8 +42,6 @@ export class OonsoftProductList {
     this.sellerId = sessionStorage.getItem('seller_id');
 
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      // Don't redirect - allow page to load but show empty state
       return;
     }
     this.signalRService.startConnection()
@@ -77,17 +69,11 @@ export class OonsoftProductList {
     }
   }
   _getListOfProducts() {
-    this.isLoading = true;
     this.service.OonsoftProductlist().subscribe({
       next: (res) => {
-
         this.listOfProducts = res.data;
         this.listOfActiveproducts = res.data;
-        setTimeout(() => {
-          this.cdr.detectChanges(); // 🔧 Force view update
-
-        }, 1000);
-        this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -149,9 +135,9 @@ export class OonsoftProductList {
 
   editProduct(productId: string) {
     this.selectedProductId = productId;
-
     this.updatemodel = true;
   }
+
   onTableDataChange(event: number): void {
     this.page = event;
   }

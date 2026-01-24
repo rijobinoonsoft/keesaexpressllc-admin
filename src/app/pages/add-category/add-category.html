@@ -1,0 +1,44 @@
+<div  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60" (click)="close()">
+    <div class="w-full max-w-md p-6 bg-white rounded-lg shadow-lg" (click)="$event.stopPropagation()">
+        <h2 class="pb-2 mb-4 text-xl font-bold text-gray-800 border-b">
+            Add Product Category
+        </h2>
+        <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="space-y-4">
+            <div>
+                <label class="block mb-1 text-sm font-medium text-gray-700">
+                    Category Name
+                </label>
+                <input type="text" formControlName="category_name" placeholder="Category name"
+                    class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+                <div *ngIf="categoryForm.get('category_name')?.touched && categoryForm.get('category_name')?.invalid"
+                    class="mt-1 text-sm text-red-600">
+                    Category name is required
+                </div>
+            </div>
+            <div>
+                <label class="block mb-1 text-sm font-medium text-gray-700">
+                    Priority No
+                </label>
+                <input type="number" formControlName="priority_no" placeholder="Priority number" min="1"
+                    class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent" />
+                <div *ngIf="categoryForm.get('priority_no')?.touched && categoryForm.get('priority_no')?.invalid"
+                    class="mt-1 text-sm text-red-600">
+                    Priority is required and must be at least 1
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                <button type="button" (click)="close()"
+                    class="px-4 py-2 text-white transition bg-gray-500 rounded hover:bg-gray-600">
+                    Cancel
+                </button>
+                <button type="submit" [disabled]="isSaving"
+                    class="px-4 py-2 text-white transition bg-blue-600 rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                    {{ isSaving ? 'Saving...' : 'Save Category' }}
+                </button>
+            </div>
+            <div *ngIf="errorMsg" class="text-sm font-semibold text-red-600">
+                {{ errorMsg }}
+            </div>
+        </form>
+    </div>
+</div>

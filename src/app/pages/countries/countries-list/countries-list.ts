@@ -18,7 +18,6 @@ import { BackendapiService } from '../../../services/backendapi.service/backenda
 })
 export class CountriesList {
   isSidebarOpen = true;
-  isLoading = false;
   searchText: string = '';
   listOfcountries: any;
   listOfActivecountries: any;
@@ -27,10 +26,7 @@ export class CountriesList {
   constructor(private router: Router, private cdr: ChangeDetectorRef) { }
 
   page: number = 1;
-  count: number = 0;
-  requestLimit: number = 8;
   tableSize: number = 5;
-  tableSizes: any = [3, 6, 9, 12];
   showModal = false;
 
   toggleSidebar() {
@@ -40,25 +36,17 @@ export class CountriesList {
     this.sellerId = sessionStorage.getItem('seller_id');
 
     if (!this.sellerId) {
-      console.log('No seller ID found, showing empty state');
-      // Don't redirect - allow page to load but show empty state
       return;
     }
     this._getListOfcountries();
   }
 
   _getListOfcountries() {
-    this.isLoading = true;
     this.service.countrieslist().subscribe({
       next: (res) => {
-
         this.listOfcountries = res.data;
         this.listOfActivecountries = res.data;
-        setTimeout(() => {
-          this.cdr.detectChanges(); // 🔧 Force view update
-
-        }, 1000);
-        this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -123,8 +111,8 @@ export class CountriesList {
   onModalClosed() {
     this.showModal = false;
     this._getListOfcountries();
-
   }
+
   onTableDataChange(event: number): void {
     this.page = event;
   }
