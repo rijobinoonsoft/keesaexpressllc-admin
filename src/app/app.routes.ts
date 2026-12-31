@@ -28,4 +28,5 @@ export const routes: Routes = [
     { path: 'cancellatioans-and-billing', loadComponent: () => import('./components/edit-policy/cancellatioans-and-billing/cancellatioans-and-billing').then(a => a.CancellatioansAndBilling) },
     { path: 'privacy-policy', loadComponent: () => import('./components/edit-policy/privacy-policy/privacy-policy').then(a => a.PrivacyPolicy) },
     { path: 'add-product-category', loadComponent: () => import('./pages/add-product-category/add-product-category').then(a => a.AddProductCategory) },
+    { path: 'guest-customer-list', loadComponent: () => import('./pages/guest-customer-list/guest-customer-list').then(a => a.GuestCustomerList) },
 ];

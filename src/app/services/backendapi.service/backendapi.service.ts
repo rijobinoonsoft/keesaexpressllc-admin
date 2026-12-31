@@ -350,7 +350,7 @@ export class BackendapiService {
     }
 
     getCategoryById() {
-
+        return this.http.get<any>(`${this.apiUrl}GuestUser/guest_list`);
     }
 
 }

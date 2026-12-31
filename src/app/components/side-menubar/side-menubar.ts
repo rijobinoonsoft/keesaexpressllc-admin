@@ -35,6 +35,10 @@ export class SideMenubar {
     this.router.navigate(['customer-list']);
   }
 
+  guestCustomerlist() {
+    this.router.navigate(['guest-customer-list']);
+  }
+
   digitalprodctlist() {
     this.router.navigate(['digital-product-list']);
   }

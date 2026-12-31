@@ -1,9 +1,9 @@
 export const environment = {
   production: true,
-  ApiUrl: "https://localhost:7024/api/",
-  // ApiUrl: "https://apioonsoft.keesaexpress.com/api/",
-  // siginalR: "https://apioonsoft.keesaexpress.com/",
-  siginalR: "https://localhost:7024/",
-  // image: "https://apioonsoft.keesaexpress.com/"
-  image: "https://localhost:7024/"
+  // ApiUrl: 'https://apis.keesaexpress.com/api/',
+  // SiginalR: 'https://apis.keesaexpress.com/',
+  // image: 'https://apis.keesaexpress.com/',
+  ApiUrl: 'https://localhost:7024/api/',
+  SiginalR: 'https://localhost:7024/',
+  image: 'https://localhost:7024/',
 };

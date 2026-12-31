@@ -7,7 +7,7 @@ import { environment } from '../../environtments/environtments';
 })
 export class SignalRService {
   private hubConnection!: signalR.HubConnection;
-  signialr: string = environment.siginalR;
+  signialr: string = environment.SiginalR;
 
   public startConnection(): Promise<void> {
     this.hubConnection = new signalR.HubConnectionBuilder()
