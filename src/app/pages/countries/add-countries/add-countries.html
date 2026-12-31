@@ -21,7 +21,7 @@
             <!-- Country Name Input -->
             <div>
                 <label for="name" class="block mb-2 text-sm font-medium text-gray-700">Country Name</label>
-                <input id="name" type="text" formControlName="name" placeholder="e.g. United States"
+                <input id="name" type="text" formControlName="name" placeholder="e.g. Maldives"
                     class="w-full px-4 py-3 transition border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
                 <div *ngIf="countryForm.get('name')?.touched && countryForm.get('name')?.invalid"
                     class="mt-1 text-sm text-red-500">Country Name is required</div>
@@ -46,7 +46,7 @@
             </div>
 
             <!-- Error Message -->
-            <div *ngIf="errorMsg" class="font-semibold text-center text-red-600">
+            <div *ngIf="errorMsg" role="alert" class="font-semibold text-center text-red-600">
                 {{ errorMsg }}
             </div>
         </form>

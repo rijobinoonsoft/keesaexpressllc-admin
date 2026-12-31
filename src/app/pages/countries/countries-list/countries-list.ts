@@ -19,8 +19,9 @@ import { BackendapiService } from '../../../services/backendapi.service/backenda
 export class CountriesList {
   isSidebarOpen = true;
   searchText: string = '';
-  listOfcountries: any;
-  listOfActivecountries: any;
+  listOfcountries: any[] = [];
+  listOfActivecountries: any[] = [];
+  loadError = '';
   private service = inject(BackendapiService);
   sellerId: any;
   constructor(private router: Router, private cdr: ChangeDetectorRef) { }
@@ -42,10 +43,15 @@ export class CountriesList {
   }
 
   _getListOfcountries() {
+    this.loadError = '';
     this.service.countrieslist().subscribe({
       next: (res) => {
-        this.listOfcountries = res.data;
-        this.listOfActivecountries = res.data;
+        this.listOfcountries = res?.data ?? [];
+        this.search(this.searchText);
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.loadError = 'Could not load the country list. Try again.';
         this.cdr.detectChanges();
       }
     });
